@@ -1,0 +1,6 @@
+customEntityTypeId,showWithAllCelestialObjects
+# Explanation:
+# - customEntityTypeId = ID as shown in your mod's custom_entities.json
+# - showWithAllCelestialObjects = Whether you wish to have it show when "All Celestial Objects" is the visual setting
+#
+# this_is_an_example,false

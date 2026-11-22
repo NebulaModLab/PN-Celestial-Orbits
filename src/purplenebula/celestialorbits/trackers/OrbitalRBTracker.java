@@ -188,10 +188,18 @@ public class OrbitalRBTracker implements EveryFrameScript {
      * @param planet The parent planet that has been measured
      */
     private void setChildPlanetsIsMeasuredMemKey(CampaignPlanet planet) {
+        // Populate research setting variable
+        String researchSetting = LunaSettings.getString("PN_CelestialOrbits", "celorb_researchRadio");
+        // Check if researchSetting is null, if so, throw an error
+        if (researchSetting == null)
+            throw new RuntimeException("Unable to find LunaSetting 'celorb_researchRadio' for mod 'PN_CelestialOrbits'");
+
         for (PlanetAPI childPlanet : findOrbitalChildren(planet)) {
             if (childPlanet.getMemoryWithoutUpdate().getBoolean("$celorb_isMeasured")) continue;
             childPlanet.getMemoryWithoutUpdate().set("$celorb_isMeasured",true);
-            Global.getSector().getCampaignUI().addMessage(new PlanetOrbitDiscoveryIntel(childPlanet,"",null));
+            if (researchSetting.equals("Orbital")) {
+                Global.getSector().getCampaignUI().addMessage(new PlanetOrbitDiscoveryIntel(childPlanet, "", null));
+            }
         }
     }
 
