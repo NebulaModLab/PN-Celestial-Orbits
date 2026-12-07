@@ -25,6 +25,6 @@
     "customDescriptionId":"inactive_gate",
     "tags":["non_clickable", "orbitline"],
     "layers":[TERRAIN_2], # what layer(s) to render in. See CampaignEngineLayers.java for possible values
-    "pluginClass":"purplenebula.celestialorbits.renderers.EntityOrbitRenderer",
+    "pluginClass":"purplenebula.celestialorbits.renderers.EntityOrbitRendererV2",
   }
 }
